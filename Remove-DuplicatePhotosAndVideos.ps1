@@ -273,8 +273,10 @@ if (-not $Execute -and $dupeCount -gt 0) {
     Write-Host "Re-run with -Execute to move duplicates to quarantine." -ForegroundColor Cyan
 }
 
-# Open the quarantine folder in Explorer after an execute run that actually moved files,
-# so the user can review the quarantined items and _report.csv.
+# Open the CSV (dry-run) or the quarantine folder (execute) so the user can
+# review immediately. Skip if there's nothing to look at.
 if ($Execute -and $sessionDirCreated) {
     Invoke-Item -LiteralPath $sessionDir
+} elseif (-not $Execute -and $dupeCount -gt 0 -and $csvPath) {
+    Invoke-Item -LiteralPath $csvPath
 }

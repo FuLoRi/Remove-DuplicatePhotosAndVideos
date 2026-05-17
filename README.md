@@ -50,7 +50,7 @@ Pass `-IgnoreFileNames` to skip Gate 1 entirely. The script then compares every 
 .\Remove-DuplicatePhotosAndVideos.ps1 -IgnoreFileNames -Execute
 ```
 
-When `-Execute` finishes, the quarantine folder opens automatically in Windows Explorer so you can review what was moved alongside the `_report.csv`.
+When a dry-run finds duplicates, the CSV report opens automatically in your default `.csv` app (typically Excel) so you can preview what would be moved. When `-Execute` finishes, the quarantine folder opens automatically in Windows Explorer so you can review what was moved alongside the `_report.csv`.
 
 ## Parameters
 
